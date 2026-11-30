@@ -97,6 +97,7 @@ Standard Bean Validation (Jakarta Validation / Hibernate Validator) is strong at
    - Custom locale support via `.message(String, Locale)` method (e.g., Japanese, Chinese, etc.)
    - `S2ResourceBundle` integration for centralized message management
    - Message parameter substitution: `{0}`, `{1}` for field names and rule values
+   - Labels as message keys: write `.field("email", "#{term.email}")` and the label becomes the text for the request locale (Spring `MessageSource` → validation bundle); Korean postpositions follow it (manual 4-1)
    - Korean postposition auto-completion: `{0|은}`, `{0|이}`, `{0|을}`, `{0|과}`, `{0|로}` automatically completes to the grammatically correct particle (specifying one particle completes the pair, e.g. "이" -> "이/가"; paired slash notation is excluded to prevent pairing errors)
 
 7. **Custom & Conditional Validation**
@@ -562,7 +563,7 @@ Bind the JSON rules string passed from the controller to the form's `th:data-s2-
 When `s2.validator.js` is loaded, `initS2Validator()` runs automatically. You do **not** need to write any JavaScript code; everything happens out-of-the-box:
 
 1. **Disables Native Validation (`noValidate`)**: Automatically sets `form.noValidate = true` on all forms with `data-s2-rules` to prevent browser raw English tooltips, using `MutationObserver` to also cover dynamic forms (SPAs, modals, AJAX).
-2. **Intercepts Submit Events**: Listens for document-level form submissions (clicks or Enter key) and parses the JSON rules.
+2. **Intercepts Submit Events**: Listens for document-level form submissions (clicks or Enter key) and parses the JSON rules. A clicked button with `formnovalidate` submits without validation, as in HTML (step navigation, add-row buttons).
 3. **Blocks Submit & Focuses First Error**: If any validation fails, calls `e.preventDefault()`, automatically focuses the first invalid element, and displays the localized error message using the browser's native tooltip via `form.reportValidity()`.
 4. **Real-time Error Reset**: Automatically clears the error state (`setCustomValidity('')`) as soon as the user starts typing (`input`) or changes selection (`change`).
 

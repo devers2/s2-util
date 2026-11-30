@@ -843,6 +843,7 @@ public String signup(@ModelAttribute("command") UserCommand command, BindingResu
 - **Built-in Resource**: `s2.validator.js` is packaged directly inside `s2-validator.jar` at `META-INF/resources/s2-util/js/` (Servlet 3.0+ static resource auto-discovery).
 - **Zero Frontend Dependencies**: Vanilla ES6 JavaScript without requiring external libraries (No jQuery/React/Vue lock-in).
 - **Auto-binding**: Automatically observes forms marked with `data-s2-rules` and handles validation on submit and real-time input.
+- **Submitting without validation (`formnovalidate`)**: if the clicked submit button has `formnovalidate`, the form is submitted without validation (same as HTML). Use it for buttons that only send the input to the server to re-render the form, such as step navigation or adding a row: `<button type="submit" name="action" value="add" formnovalidate>`.
 - **Hidden Input & Custom Widget Error Proxy (`{fieldName}_error`)**:
   Hidden inputs (`<input type="hidden">`) or custom UI elements cannot display native browser tooltips. Adding a proxy element named `{fieldName}_error` (e.g., `<span id="termsAgreed_error" class="error"></span>`) enables `s2.validator.js` to automatically inject the error message text into it:
   ```html

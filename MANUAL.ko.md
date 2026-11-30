@@ -842,6 +842,7 @@ public String signup(@ModelAttribute("command") UserCommand command, BindingResu
 - **내장 정적 자원**: `s2.validator.js`는 `s2-validator.jar`의 `META-INF/resources/s2-util/js/` 경로에 내장 배포되어 별도 파일 복사 없이 웹 서버에서 즉시 로드됩니다 (Servlet 3.0+ 자동 서빙 규격 준수).
 - **프론트엔드 무의존성**: 순수 바닐라 ES6 자바스크립트로 구현되어 React, Vue, jQuery 등 특정 프레임워크에 종속되지 않습니다.
 - **자동 바인딩 및 실시간 초기화**: `data-s2-rules` 속성이 부여된 모든 폼을 자동 감지(`MutationObserver`)하여 제출 시 검증하고, 입력(`input`/`change`) 시 즉시 오류를 리셋합니다.
+- **검증 없이 보내는 버튼(`formnovalidate`)**: 누른 제출 버튼에 `formnovalidate` 가 있으면 검증하지 않고 제출합니다(HTML 표준과 같음). 단계 이동·목록 행 더하기처럼 입력을 서버로 보내 화면만 다시 그리는 버튼에 씁니다: `<button type="submit" name="action" value="add" formnovalidate>`.
 - **히든 필드 및 커스텀 위젯 에러 프록시 (`{fieldName}_error`)**:
   숨김 입력 필드(`<input type="hidden">`)나 커스텀 드롭다운 등 브라우저 네이티브 툴팁을 띄울 수 없는 요소는 `{fieldName}_error`라는 ID나 이름을 가진 태그(`span`, `div` 등)를 선언해두면 `s2.validator.js`가 해당 위치에 오류 메시지를 자동으로 렌더링합니다:
   ```html
