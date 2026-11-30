@@ -1008,6 +1008,10 @@ A missing property or a `null` along the path yields `null` (or the default valu
 - **Default (Zero-Dependency)**: `S2OptimisticCache` provides lock-free reads and optimistic atomic writes.
 - **Enterprise Mode (Caffeine)**: Seamlessly enables **Caffeine W-TinyLFU** when present on the classpath.
 - **Verification**: Check active cache engine via `S2Cache.isCaffeineEnabled()`.
+- **Your own caches**: `S2Cache.resolve(name, key, KeyType.class, ValueType.class, maxSize, expiryMs, loader)` with a fixed
+  constant `name`. `S2Cache.invalidate(name)` drops that cache at once (a setting was edited), and call it when the
+  application context stops (`@PreDestroy`): after a hot restart (Spring Boot DevTools, redeploy) a cache whose value
+  type is a JDK class such as `List` would otherwise hand objects of the old class loader to the new code.
 
 ### 9-3. Version-Adaptive Threading (`S2ThreadUtil`)
 

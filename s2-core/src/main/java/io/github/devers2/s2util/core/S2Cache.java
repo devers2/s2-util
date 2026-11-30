@@ -693,6 +693,45 @@ public class S2Cache {
     }
 
     /**
+     * Drops every cached value of the dynamic caches named {@code cacheName} (all key and value types). The next
+     * {@link #resolve} call loads again and creates the cache with the settings it passes.
+     * <p>
+     * Use it when the source of cached values changed and waiting for expiry is not acceptable (an operator edited a
+     * setting), and when an application context stops: on a hot restart (Spring Boot DevTools, redeploy in the same
+     * JVM) the values were made by the old class loader, and a cache whose value type is a JDK class such as
+     * {@code List} would hand them to the new code, causing {@code ClassCastException}.
+     * </p>
+     *
+     * <p>
+     * <b>[한국어 설명]</b>
+     * </p>
+     * 이름이 {@code cacheName} 인 동적 캐시(키·값 타입 무관)의 값을 모두 버립니다. 다음 {@link #resolve} 호출이 다시 읽어 오고, 그때 넘긴 설정으로
+     * 캐시를 새로 만듭니다.
+     * <p>
+     * 캐시한 값의 원본이 바뀌어 만료를 기다릴 수 없을 때(운영자가 설정값을 고침)와 애플리케이션 컨텍스트가 멈출 때 씁니다. 같은 JVM 안에서 다시 시작하면
+     * (Spring Boot DevTools, 재배포) 값은 이전 클래스 로더가 만든 것이라, 값 타입이 {@code List} 같은 JDK 클래스인 캐시는 그 값을 새 코드에 넘겨
+     * {@code ClassCastException} 이 납니다.
+     * </p>
+     *
+     * @param cacheName Cache name given to {@link #resolve} | {@link #resolve} 에 넘긴 캐시 이름
+     * @return Number of caches dropped | 버린 캐시 수
+     */
+    public static int invalidate(String cacheName) {
+        if (cacheName == null) {
+            return 0;
+        }
+        int[] removed = { 0 };
+        DYNAMIC_CACHES.keySet().removeIf(key -> {
+            boolean match = cacheName.equals(key.name());
+            if (match) {
+                removed[0]++;
+            }
+            return match;
+        });
+        return removed[0];
+    }
+
+    /**
      * Returns a consolidated string representation of all active cache statistics.
      * <p>
      * Requires {@code s2.cache.stats.enabled=true} to provide meaningful metrics.

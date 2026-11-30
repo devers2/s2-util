@@ -1007,6 +1007,9 @@ S2Util.setValue(user, "address.city", "대전");
 - **기본 모드 (무의존성)**: `S2OptimisticCache`가 락 프리(Lock-free) 읽기와 원자적 쓰기를 제공합니다.
 - **엔터프라이즈 모드 (Caffeine)**: 클래스패스에 Caffeine 라이브러리가 감지되면 최고 성능의 **Caffeine W-TinyLFU**로 자동 전환됩니다.
 - **상태 확인**: `S2Cache.isCaffeineEnabled()`로 현재 활성화된 캐시 엔진을 확인할 수 있습니다.
+- **직접 쓰는 캐시**: `S2Cache.resolve(이름, 키, 키타입.class, 값타입.class, 최대 개수, 만료 ms, 로더)` — 이름은 고정 상수로 씁니다.
+  `S2Cache.invalidate(이름)` 은 그 캐시를 바로 버립니다(설정값을 고쳤을 때). 애플리케이션 컨텍스트가 멈출 때(`@PreDestroy`)도 부르세요 —
+  다시 시작한 뒤(Spring Boot DevTools, 재배포) 값 타입이 `List` 같은 JDK 클래스인 캐시가 이전 클래스 로더의 객체를 새 코드에 넘기는 일을 막습니다.
 
 ### 9-3. 버전 적응형 스레드 풀 (`S2ThreadUtil`)
 
