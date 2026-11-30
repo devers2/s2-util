@@ -1237,7 +1237,7 @@ public class S2Validator<T> {
                 // 대상 클래스에 없는 필드명(오타 등)은 항상 빈 값이 되므로 한 번 경고
                 S2PropertyCheck.warnIfMissing(target, fieldName);
             }
-            var fieldLabel = field.getLabel();
+            var fieldLabel = field.getLabel(currentLocale);
             var rules = field.getRules();
             var customRules = field.getCustomRules();
 
@@ -1476,7 +1476,7 @@ public class S2Validator<T> {
                 // item에서 실제 값 추출
                 Object rawFieldValue = S2Util.isEmpty(suffix) ? item : S2Util.getValue(item, suffix);
                 Object fieldValue = S2Util.isEmpty(suffix) || !S2Util.isEmpty(rawFieldValue) ? rawFieldValue : null;
-                String fieldLabel = field.getLabel();
+                String fieldLabel = field.getLabel(locale);
                 List<S2Rule> rules = field.getRules();
                 var customRules = field.getCustomRules(); // Use var for type inference
 

@@ -507,6 +507,10 @@ public class S2StringUtil {
         rules.put("이라", r);
         rules.put("라", r);
 
+        r = new JosaRule("이랑", "랑", false, "(이)랑");
+        rules.put("이랑", r);
+        rules.put("랑", r);
+
         JOSA_RULES = java.util.Map.copyOf(rules);
     }
 

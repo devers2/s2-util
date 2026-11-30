@@ -145,7 +145,7 @@ final class S2RulesJsonWriter {
 
             sb.append("{");
             sb.append("\"name\":").append(jsonString(String.valueOf(field.getName()))).append(",");
-            sb.append("\"label\":").append(jsonString(field.getLabel())).append(",");
+            sb.append("\"label\":").append(jsonString(field.getLabel(locale))).append(",");
 
             // Rules 작성
             sb.append("\"rules\":[");

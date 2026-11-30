@@ -442,6 +442,52 @@ public class S2Field<T> {
     }
 
     /**
+     * Returns the label for the given locale. A label written as a message key reference ({@code "#{term.email}"}) is
+     * looked up in the message resolver (Spring {@code MessageSource}), then in the validation bundle; if the key is not
+     * found, the key itself is shown. Any other label is returned as is.
+     *
+     * <p>
+     * <b>[한국어 설명]</b>
+     * </p>
+     * 로케일에 맞는 라벨을 반환합니다. 메시지 키 참조({@code "#{term.email}"})로 쓴 라벨은 메시지 조회기(Spring {@code MessageSource}),
+     * 없으면 검증 번들에서 찾고, 키가 없으면 키 자체를 보여 줍니다. 그 밖의 라벨은 그대로 반환합니다.
+     *
+     * @param locale The locale (null: the default locale) | 로케일 (null 이면 기본 로케일)
+     * @return The label for the locale | 로케일에 맞는 라벨
+     */
+    public String getLabel(Locale locale) {
+        return resolveLabel(label, locale);
+    }
+
+    /** 메시지 키 참조 라벨: {@code #{키}} 전체가 하나의 참조일 때만 */
+    private static final java.util.regex.Pattern LABEL_KEY = java.util.regex.Pattern.compile("^#\\{([^{}]+)}$");
+
+    /**
+     * Resolves a message key reference label ({@code "#{key}"}) for the locale; other labels are returned as is.
+     *
+     * <p>
+     * <b>[한국어 설명]</b>
+     * </p>
+     * 메시지 키 참조 라벨({@code "#{키}"})을 로케일에 맞게 풀고, 그 밖의 라벨은 그대로 반환합니다.
+     *
+     * @param label  The declared label | 선언된 라벨
+     * @param locale The locale (null: the default locale) | 로케일 (null 이면 기본 로케일)
+     * @return The resolved label | 풀어 낸 라벨
+     */
+    static String resolveLabel(String label, Locale locale) {
+        if (label == null) {
+            return null;
+        }
+        java.util.regex.Matcher matcher = LABEL_KEY.matcher(label.trim());
+        if (!matcher.matches()) {
+            return label;
+        }
+        String key = matcher.group(1).trim();
+        Locale target = locale != null ? locale : S2Validator.getDefaultLocale();
+        return S2Validator.findMessage(key, target).filter(found -> !found.isBlank()).orElse(key);
+    }
+
+    /**
      * Returns the list of standard validation rules.
      *
      * <p>
@@ -601,7 +647,17 @@ public class S2Field<T> {
      * @return Error message | 에러 메시지
      */
     String getErrorMessage(S2Rule rule, Locale locale, List<S2Validator<?>> outerValidators) {
-        return getErrorMessage(rule.getErrorMessageTemplate(locale), resolveMessageCriterion(rule, outerValidators), locale);
+        Object criterion = resolveMessageCriterion(rule, outerValidators);
+        if (criterion instanceof String targetLabel && isCrossFieldRule(rule)) {
+            // 비교 대상 필드의 라벨도 메시지 키 참조면 로케일에 맞게 푼다
+            criterion = resolveLabel(targetLabel, locale);
+        }
+        return getErrorMessage(rule.getErrorMessageTemplate(locale), criterion, locale);
+    }
+
+    private static boolean isCrossFieldRule(S2Rule rule) {
+        return rule.getRuleType() == S2RuleType.EQUALS_FIELD || rule.getRuleType() == S2RuleType.DATE_AFTER
+                || rule.getRuleType() == S2RuleType.DATE_BEFORE;
     }
 
     /**
@@ -727,7 +783,7 @@ public class S2Field<T> {
      * @return Substituted error message | 치환 완료된 에러 메시지 (예: "이름은 필수 입력 항목입니다.")
      */
     private String getErrorMessage(String errorMessageTemplate, Object checkValue, Locale locale) {
-        var fieldLabel = label != null && !label.isBlank() ? label : name;
+        var fieldLabel = label != null && !label.isBlank() ? resolveLabel(label, locale) : name;
         var template = (errorMessageTemplate == null || errorMessageTemplate.isBlank())
                 ? (S2Util.isKorean(locale) ? "{0|은} 올바르지 않은 값입니다." : "Invalid value: {0}")
                 : errorMessageTemplate;

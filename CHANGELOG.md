@@ -4,6 +4,13 @@
 
 All notable changes to `s2-util` (`s2-core`, `s2-validator`, `s2-jpa`) and `s2-validator-plugin` are recorded here.
 
+## [Unreleased]
+
+### Added
+
+- **Field labels can be message keys** — `.field("email", "#{term.email}")`. The label becomes the text for the request locale (Spring `MessageSource` → validation bundle, otherwise the key) in error messages, cross-field target labels and the `label` of the rules JSON. Korean postpositions (`{0|은}`) follow the resolved text (manual 4-1). Existing labels are unchanged. Added `S2Field.getLabel(Locale)`.
+- Added "(이)랑" to `S2StringUtil.appendJosa` and the `{0|…}` postposition auto-completion (멍석 → 멍석이랑, 한마디 → 한마디랑).
+
 ## [2.2.0] - 2026-11-21
 
 ### ⚠️ Compatibility

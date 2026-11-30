@@ -516,6 +516,14 @@ Attach messages right after a rule in the builder chain. Each call applies to th
 
 Placeholders: `{0}` is the field label and `{1}` the rule criterion (e.g. `19`, or the target field's label for `EQUALS_FIELD`). Messages are rendered on the server, so the rules JSON sent to the browser already contains the text for the request locale.
 
+**Labels as message keys.** Write a label as `"#{key}"` and it becomes the text for the request locale. The key is looked up in the message resolver (Spring `MessageSource`, 1-4), then in the validation bundle; if not found, the key itself is shown. The `{0}` of error messages, the target label of cross-field rules (`{1}`) and the `label` in the rules JSON sent to the browser all use the resolved text, and Korean postpositions (`{0|은}`) follow it. Only a label that is entirely `#{…}` is treated as a key; any other label is used as is.
+
+```java
+// messages.properties: term.email=이메일 / messages_en.properties: term.email=Email
+.field("email", "#{term.email}").rule(S2RuleType.REQUIRED)
+// ko → "이메일은 필수 입력 항목입니다."  en → "Email is required."
+```
+
 ### 4-2. Smart Korean Postposition Auto-Completion
 
 S2Util automatically completes and attaches the grammatically correct Korean postposition (`{0|은}`, `{0|이}`, `{0|을}`, `{0|로}`, etc.) by analyzing the final consonant (batchim) of the preceding field label as well as the 'ㄹ' batchim exception.
@@ -536,6 +544,9 @@ Paired slash notations (such as `이/가`) often lead to typos and pairing error
 // 'ㄹ' batchim exception handled automatically: "총괄로", "집으로"
 .field("role", "총괄").ko("{0|으로} 배정할 참여자를 선택해주세요.") // -> "총괄로 배정할 참여자를 선택해주세요."
 ```
+
+Supported postpositions (give one, its pair is chosen automatically): 은/는, 이/가, 을/를, 과/와, (으)로, (이)나, (이)란, 아/야, 이어/여, 이에/예, (이)며, (이)든, (이)라, (이)랑.
+Write "이에요/예요" as `{0|이에}요` (한마디 → 한마디예요, 멍석 → 멍석이에요). If the last character is not Hangul, both forms are attached (`ABC은(는)`).
 
 ### 4-3. User-facing Exception Messages (`S2Localizable`)
 

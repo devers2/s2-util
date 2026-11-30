@@ -4,6 +4,13 @@
 
 `s2-util`(`s2-core`, `s2-validator`, `s2-jpa`)과 `s2-validator-plugin`의 주요 변경 사항을 기록합니다.
 
+## [Unreleased]
+
+### 추가
+
+- **필드 라벨을 메시지 키로 쓸 수 있습니다** — `.field("email", "#{term.email}")`. 라벨이 요청 로케일의 문구(Spring `MessageSource` → 검증 번들, 없으면 키)로 바뀌어 오류 메시지·필드 간 비교 대상·규칙 JSON 의 `label` 에 쓰입니다. 조사(`{0|은}`)도 바뀐 문구에 맞춰 붙습니다(매뉴얼 4-1). 기존 라벨은 그대로입니다. `S2Field.getLabel(Locale)` 추가.
+- `S2StringUtil.appendJosa`·`{0|…}` 조사 자동 완성에 "(이)랑" 추가(멍석 → 멍석이랑, 한마디 → 한마디랑).
+
 ## [2.2.0] - 2026-11-21
 
 ### ⚠️ 호환성
