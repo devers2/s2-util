@@ -11,6 +11,17 @@ const submit = (page, formId) => page.locator(`#${formId} button:not([type="butt
 const submitted = (page, formId) => page.locator(`#${formId}`).getAttribute('data-submitted');
 const message = (page, selector) => page.locator(selector).evaluate((el) => el.validationMessage);
 
+test.describe('formnovalidate submitter', () => {
+  test('a submitter with formnovalidate submits without validation; the other button still validates', async ({ page }) => {
+    await ready(page, '/');
+    await page.locator('#skipSubmit').click();
+    expect(await submitted(page, 'skip')).toBeNull();
+
+    await page.locator('#skipSave').click();
+    expect(await submitted(page, 'skip')).toBe('1');
+  });
+});
+
 test.describe('basic form', () => {
   test('empty submit is blocked, shows the server message, and focuses the first invalid field', async ({ page }) => {
     await ready(page, '/');

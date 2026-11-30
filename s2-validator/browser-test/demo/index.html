@@ -26,6 +26,15 @@
   </section>
 
   <section>
+    <h2>1-1. formnovalidate submitter (skips validation)</h2>
+    <form id="skip" data-rules-key="basic">
+      <label>이름 <input name="name" /></label>
+      <button id="skipSave" type="submit" formnovalidate>임시 저장(검증 없이)</button>
+      <button id="skipSubmit" type="submit">제출</button>
+    </form>
+  </section>
+
+  <section>
     <h2>2. Hidden fields (hidden input, closed tab, hidden radio group)</h2>
     <form id="hidden" data-rules-key="hidden">
       <input type="hidden" name="token" value="" />

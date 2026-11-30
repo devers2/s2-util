@@ -124,6 +124,10 @@ export const initS2Validator = () => {
 
     // 선택자에 매칭되는 폼인 경우 자동 검증 수행
     if (form && form instanceof HTMLFormElement && form.matches('form[data-s2-rules]')) {
+      // 제출 버튼에 formnovalidate 가 있으면 검증하지 않는다(HTML 표준과 같음) — 단계 이동, 목록 행 더하기·빼기처럼 입력을
+      // 서버로 보내 화면만 다시 그리는 버튼 | A submitter with formnovalidate skips validation (same as HTML) — e.g. step
+      // navigation or add/remove-row buttons that only re-render the form on the server
+      if (e.submitter && e.submitter.hasAttribute('formnovalidate')) return;
       let errors;
       try {
         errors = S2Validator.validate(form);
