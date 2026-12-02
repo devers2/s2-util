@@ -64,7 +64,7 @@ Add a single dependency to access all modules (`s2-core`, `s2-validator`, and `s
 
 ```groovy
 dependencies {
-    implementation 'io.github.devers2:s2-util:2.2.0'
+    implementation 'io.github.devers2:s2-util:2.2.1'
 }
 ```
 
@@ -74,7 +74,7 @@ dependencies {
 <dependency>
     <groupId>io.github.devers2</groupId>
     <artifactId>s2-util</artifactId>
-    <version>2.2.0</version>
+    <version>2.2.1</version>
 </dependency>
 ```
 
@@ -95,13 +95,13 @@ For minimal footprint, declare only the specific sub-modules your application re
 ```groovy
 dependencies {
     // 1. Validation only
-    implementation 'io.github.devers2:s2-validator:2.2.0'
+    implementation 'io.github.devers2:s2-validator:2.2.1'
 
     // 2. JPA dynamic queries only
-    implementation 'io.github.devers2:s2-jpa:2.2.0'
+    implementation 'io.github.devers2:s2-jpa:2.2.1'
 
     // 3. Core utilities & copier only (lightest)
-    implementation 'io.github.devers2:s2-core:2.2.0'
+    implementation 'io.github.devers2:s2-core:2.2.1'
 }
 ```
 
@@ -1099,4 +1099,4 @@ dependencies {
 
 [//]: # 'S2_DEPS_INFO_END'
 
-s2-util Version: 2.2.0 (2026-11-20)
+s2-util Version: 2.2.1 (2026-12-02)

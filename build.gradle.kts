@@ -81,7 +81,7 @@ import io.github.devers2.buildsupport.S2BuildUtils
  * 새 버전 번호와 실행 당일의 릴리즈 날짜(YYYY-MM-DD)로 함께 자동 갱신됩니다.
  */
 group = "io.github.devers2"
-version = "2.2.0"
+version = "2.2.1"
 
 repositories {
     mavenCentral()
@@ -285,7 +285,14 @@ dependencies {
  * [표준 라이브러리 배포 설정 (원콜)]
  * 아래를 한 번에 처리한다: 아티팩트 ID 접미사, 툴체인/source-target 호환성(javaVersion → releaseCompatibility),
  * Javadoc/Sources JAR, "mavenJava" Publication(POM 라이선스/개발자/SCM 포함), CentralPortal 리포지토리 등록(+서명).
- * s2-packages 등 다른 곳에도 배포하려면 별도로 S2BuildUtils.configureGitHubPackagesRepository(...)를 함께 호출한다.
+ * GitHub Packages(devers2/s2-packages)에도 올릴 수 있게 configureGitHubPackagesRepository 를 함께 부른다(서브 프로젝트도 같음).
+ *
+ * 실행 (대상을 반드시 골라서 실행한다. 되돌릴 수 없는 Central 배포가 섞이지 않도록 그냥 publish 는 막는다 — 아래 publishToGitHubPackages):
+ *   ./gradlew publishToMavenLocal        로컬 확인
+ *   ./gradlew publishToGitHubPackages    GitHub Packages (s2-packages, 비공개 — 지울 수 있음). 인증: gpr.user / gpr.key(write:packages)
+ *   ./gradlew publishToMavenCentral      Maven Central (Central Portal 업로드 후 포털에서 수동 배포 승인)
+ *   ./gradlew publish -PpublishAll=true  두 곳 모두 (정말 필요할 때만)
+ * s2-validator-plugin 은 따로 빌드되며 이 태스크들에 들지 않는다(s2-validator-plugin/build.gradle.kts).
  */
 S2BuildUtils.configureLibraryPublishing(
     project,
@@ -293,6 +300,7 @@ S2BuildUtils.configureLibraryPublishing(
     "S2Util Library - Unified utility library (Core, Validator, JPA)",
     "https://github.com/devers2/s2-util"
 )
+S2BuildUtils.configureGitHubPackagesRepository(project, "devers2", "s2-packages")
 
 // 프로젝트 통합 설정 호출 (루트 프로젝트를 통합 모듈로 취급하여 표준 빌드/배포 규칙 적용)
 S2BuildUtils.configureProject(project)
@@ -377,6 +385,7 @@ subprojects {
         "S2Util Library - ${project.name} module",
         "https://github.com/devers2/s2-util"
     )
+    S2BuildUtils.configureGitHubPackagesRepository(project, "devers2", "s2-packages")
 
     // JUnit 5(Jupiter) 플랫폼 사용 + 테스트 JVM 인코딩 강화 (S2BuildUtils.configureTestDefaults)
     S2BuildUtils.configureTestDefaults(project)
@@ -421,5 +430,37 @@ providers.gradleProperty("s2.testJavaVersion").orNull?.let { testJavaVersion ->
 tasks.named<Jar>("jar") {
     manifest {
         attributes("Automatic-Module-Name" to "io.github.devers2.s2util")
+    }
+}
+
+// ========================================================================
+// [배포 대상 고르기] 루트(s2-util 묶음)와 s2-core·s2-validator·s2-jpa 를 한 번에 — 위 "실행" 주석 참고
+// ========================================================================
+val githubPackagesTask = "publishMavenJavaPublicationToS2-packagesRepository"
+val centralTask = "publishMavenJavaPublicationToCentralPortalRepository"
+fun allPaths(taskName: String) = allprojects.map { if (it == rootProject) ":$taskName" else "${it.path}:$taskName" }
+
+tasks.register("publishToGitHubPackages") {
+    group = "publishing"
+    description = "Publishes all modules to GitHub Packages (devers2/s2-packages) | 모든 모듈을 GitHub Packages(devers2/s2-packages)에 배포"
+    dependsOn(allPaths(githubPackagesTask))
+}
+
+tasks.register("publishToMavenCentral") {
+    group = "publishing"
+    description = "Uploads all modules to the Maven Central Portal | 모든 모듈을 Maven Central Portal 에 업로드"
+    dependsOn(allPaths(centralTask))
+}
+
+// A bare `publish` would go to both places at once | 그냥 publish 는 두 곳에 동시에 배포되므로 막는다
+gradle.taskGraph.whenReady {
+    val toCentral = allTasks.any { it.name == centralTask }
+    val toGitHub = allTasks.any { it.name == githubPackagesTask }
+    if (toCentral && toGitHub && findProperty("publishAll")?.toString() != "true") {
+        throw GradleException(
+            "배포 대상을 골라 주세요: ./gradlew publishToGitHubPackages 또는 ./gradlew publishToMavenCentral " +
+                "(두 곳 모두: ./gradlew publish -PpublishAll=true) | Choose a target: publishToGitHubPackages or " +
+                "publishToMavenCentral (both: publish -PpublishAll=true)"
+        )
     }
 }

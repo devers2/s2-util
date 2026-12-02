@@ -4,7 +4,7 @@
 
 All notable changes to `s2-util` (`s2-core`, `s2-validator`, `s2-jpa`) and `s2-validator-plugin` are recorded here.
 
-## [Unreleased]
+## [2.2.1] - Unreleased (date set on the Maven Central release)
 
 ### Added
 
