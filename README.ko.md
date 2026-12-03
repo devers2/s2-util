@@ -2,14 +2,14 @@
 
 🌐 [English](./README.md) | **한국어**
 
-[![Java CI](https://github.com/devers2/s2-util/actions/workflows/ci.yml/badge.svg)](https://github.com/devers2/s2-util/actions/workflows/ci.yml)
+[![Java CI](https://github.com/devershq/s2-util/actions/workflows/ci.yml/badge.svg)](https://github.com/devershq/s2-util/actions/workflows/ci.yml)
 [![Maven Central](https://img.shields.io/maven-central/v/io.github.devers2/s2-validator?color=brightgreen&label=Maven%20Central)](https://central.sonatype.com/artifact/io.github.devers2/s2-validator)
 [![Java 17+](https://img.shields.io/badge/Java-17%2B-blue?logo=openjdk)](https://openjdk.org/)
 [![License](https://img.shields.io/badge/License-Apache%202.0-orange.svg)](./LICENSE)
 
 > **"Write Once, Validate Anywhere."**
 > **(Java & JavaScript) 한 번의 작성**으로 **서버와 클라이언트 모두를 검증**하는 가장 스마트한 방법.
-> ▶️ **[라이브 데모](https://devers2.github.io/s2-util/?lang=ko)** — 브라우저에서 바로 검증해 보기 · **[예제 앱](./examples/spring-boot-thymeleaf/README.ko.md)** — Spring Boot + Thymeleaf, `bootRun` 한 번으로 실행
+> ▶️ **[라이브 데모](https://devershq.github.io/s2-util/?lang=ko)** — 브라우저에서 바로 검증해 보기 · **[예제 앱](./examples/spring-boot-thymeleaf/README.ko.md)** — Spring Boot + Thymeleaf, `bootRun` 한 번으로 실행
 >
 > 📖 상세 아키텍처 및 종합 개발자 가이드: **[개발자 매뉴얼 (MANUAL.ko.md)](./MANUAL.ko.md)**
 >
@@ -62,7 +62,7 @@
 
 > [!TIP]
 > **실무 애플리케이션 레벨의 유틸리티가 필요하신가요?**
-> `s2-core` 위에 문서 변환·병합(PDF, 오피스·한글), 페이징(`S2PaginationInfo`), 파일 관리(`FileManager`), Spring·서블릿 헬퍼, 프런트 JS/CSS 를 모은 팀 공통 모듈 **[`s2-kit`](https://github.com/devers2/s2-kit)**(이전 이름 `s2-support`)도 있습니다.
+> `s2-core` 위에 문서 변환·병합(PDF, 오피스·한글), 페이징(`S2PaginationInfo`), 파일 관리(`FileManager`), Spring·서블릿 헬퍼, 프런트 JS/CSS 를 모은 팀 공통 모듈 **[`s2-kit`](https://github.com/devershq/s2-kit)**(이전 이름 `s2-support`)도 있습니다.
 
 ---
 
@@ -91,7 +91,7 @@ dependencies {
 ```
 
 > [!NOTE]
-> `s2-util`은 `s2-core`·`s2-validator`·`s2-jpa`를 JAR 하나에 담은 번들입니다. 개별 모듈이나 `s2-core`를 가져오는 라이브러리(예: [`s2-kit`](https://github.com/devers2/s2-kit))와 함께 넣으면 같은 클래스가 두 번 올라가므로, 그때는 번들 대신 필요한 개별 모듈(`s2-core`, `s2-validator`, `s2-jpa`)만 추가하십시오.
+> `s2-util`은 `s2-core`·`s2-validator`·`s2-jpa`를 JAR 하나에 담은 번들입니다. 개별 모듈이나 `s2-core`를 가져오는 라이브러리(예: [`s2-kit`](https://github.com/devershq/s2-kit))와 함께 넣으면 같은 클래스가 두 번 올라가므로, 그때는 번들 대신 필요한 개별 모듈(`s2-core`, `s2-validator`, `s2-jpa`)만 추가하십시오.
 
 **[선택 사항] S2Validator 정적 분석 플러그인**
 

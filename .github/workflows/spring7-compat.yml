@@ -9,7 +9,7 @@ on:
 
 permissions:
   contents: read
-  # Maven Central 에 아직 없는 devers2 버전을 GitHub Packages(devers2/s2-packages)에서 받기 위함
+  # Maven Central 에 아직 없는 devers2 버전을 GitHub Packages(devershq/packages)에서 받기 위함
   # (패키지 설정 › Manage Actions access 에 이 저장소가 읽기로 들어가 있어야 함)
   packages: read
 

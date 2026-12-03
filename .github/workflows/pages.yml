@@ -1,6 +1,6 @@
 name: Demo site (GitHub Pages)
 
-# 공개 데모(https://devers2.github.io/s2-util/)를 배포한다. main 은 배포본과 같으므로 main 에 반영될 때만 배포해
+# 공개 데모(https://devershq.github.io/s2-util/)를 배포한다. main 은 배포본과 같으므로 main 에 반영될 때만 배포해
 # 데모가 Maven Central 에 올라간 버전의 기능만 보여 주게 한다. 페이지·규칙·스크립트는 같은 커밋에서 가져온다.
 on:
   push:

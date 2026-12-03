@@ -2,14 +2,14 @@
 
 🌐 **English** | [한국어](./README.ko.md)
 
-[![Java CI](https://github.com/devers2/s2-util/actions/workflows/ci.yml/badge.svg)](https://github.com/devers2/s2-util/actions/workflows/ci.yml)
+[![Java CI](https://github.com/devershq/s2-util/actions/workflows/ci.yml/badge.svg)](https://github.com/devershq/s2-util/actions/workflows/ci.yml)
 [![Maven Central](https://img.shields.io/maven-central/v/io.github.devers2/s2-validator?color=brightgreen&label=Maven%20Central)](https://central.sonatype.com/artifact/io.github.devers2/s2-validator)
 [![Java 17+](https://img.shields.io/badge/Java-17%2B-blue?logo=openjdk)](https://openjdk.org/)
 [![License](https://img.shields.io/badge/License-Apache%202.0-orange.svg)](./LICENSE)
 
 > **"Write Once, Validate Anywhere."**
 > The smartest way to validate both **Server (Java)** and **Client (JavaScript)** with a **single configuration**.
-> ▶️ **[Live demo](https://devers2.github.io/s2-util/?lang=en)** — try the validation in your browser · **[Example app](./examples/spring-boot-thymeleaf/README.md)** — Spring Boot + Thymeleaf, runs with one `bootRun`
+> ▶️ **[Live demo](https://devershq.github.io/s2-util/?lang=en)** — try the validation in your browser · **[Example app](./examples/spring-boot-thymeleaf/README.md)** — Spring Boot + Thymeleaf, runs with one `bootRun`
 >
 > 📖 Comprehensive developer guide and architecture: **[Developer Manual (MANUAL.md)](./MANUAL.md)**
 >
@@ -62,7 +62,7 @@
 
 > [!TIP]
 > **Looking for application-level utilities?**
-> There is also **[`s2-kit`](https://github.com/devers2/s2-kit)** (formerly `s2-support`), shared team modules on top of `s2-core`: document conversion and merging (PDF, Office and Hangul), pagination (`S2PaginationInfo`), file management (`FileManager`), Spring and servlet helpers, and front-end JS/CSS.
+> There is also **[`s2-kit`](https://github.com/devershq/s2-kit)** (formerly `s2-support`), shared team modules on top of `s2-core`: document conversion and merging (PDF, Office and Hangul), pagination (`S2PaginationInfo`), file management (`FileManager`), Spring and servlet helpers, and front-end JS/CSS.
 
 ---
 
@@ -91,7 +91,7 @@ dependencies {
 ```
 
 > [!NOTE]
-> `s2-util` is a bundle of `s2-core`, `s2-validator` and `s2-jpa` in one JAR. Next to the individual modules or a library that brings `s2-core` (such as [`s2-kit`](https://github.com/devers2/s2-kit)) the same classes would load twice, so in that case add only the individual modules you need (`s2-core`, `s2-validator`, `s2-jpa`) instead of the bundle.
+> `s2-util` is a bundle of `s2-core`, `s2-validator` and `s2-jpa` in one JAR. Next to the individual modules or a library that brings `s2-core` (such as [`s2-kit`](https://github.com/devershq/s2-kit)) the same classes would load twice, so in that case add only the individual modules you need (`s2-core`, `s2-validator`, `s2-jpa`) instead of the bundle.
 
 **[Optional] `s2-validator-plugin` (Compile-Time Field & Chaining Static Analysis)**
 
