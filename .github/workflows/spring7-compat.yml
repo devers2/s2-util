@@ -9,10 +9,16 @@ on:
 
 permissions:
   contents: read
+  # Maven Central 에 아직 없는 devers2 버전을 GitHub Packages(devers2/s2-packages)에서 받기 위함
+  # (패키지 설정 › Manage Actions access 에 이 저장소가 읽기로 들어가 있어야 함)
+  packages: read
 
 jobs:
   test:
     runs-on: ubuntu-latest
+    env:
+      # build.gradle.kts 의 s2Packages 저장소 인증(GITHUB_ACTOR 는 기본으로 있음)
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v7
