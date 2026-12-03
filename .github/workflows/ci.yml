@@ -8,16 +8,14 @@ on:
 
 permissions:
   contents: read
-  # Maven Central 에 아직 없는 devers2 버전을 GitHub Packages(devershq/packages)에서 받기 위함
-  # (패키지 설정 › Manage Actions access 에 이 저장소가 읽기로 들어가 있어야 함)
-  packages: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      # build.gradle.kts 의 s2Packages 저장소 인증(GITHUB_ACTOR 는 기본으로 있음)
-      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # build.gradle.kts 의 s2Packages 저장소 인증 — Maven Central 에 없는 devers2 버전을 GitHub Packages(devershq/packages)에서 받음.
+      # Maven 패키지는 다른 저장소 것을 GITHUB_TOKEN 으로 읽을 수 없어 classic 토큰(read:packages 만)을 쓴다(조직 비밀값)
+      GITHUB_TOKEN: ${{ secrets.PACKAGES_READ_TOKEN }}
     strategy:
       fail-fast: false
       matrix:

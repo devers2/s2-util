@@ -88,6 +88,8 @@ version = "2.2.1"
  * s2-core 처럼 Central 에 올리기 전 버전을 GitHub Packages 에만 올려 둔 경우에도 받게 하기 위함.
  * Central 이 먼저라 Central 에 있는 버전은 토큰 없이 받는다(인증 실패는 다음 저장소로 넘어가지 않고 빌드를 멈추므로 순서가 중요).
  * 인증: gpr.user / gpr.key(read:packages) 또는 환경 변수 GITHUB_ACTOR / GITHUB_TOKEN(CI). devers2 묶음만 여기서 찾는다.
+ * CI 는 GITHUB_TOKEN 에 비밀값 PACKAGES_READ_TOKEN(classic, read:packages 만)을 넣는다 — Actions 기본 GITHUB_TOKEN 은
+ * 다른 저장소(devershq/packages)의 Maven 패키지를 읽지 못한다. 공개 저장소는 조직 비밀값, 비공개 저장소는 저장소 비밀값.
  */
 fun RepositoryHandler.s2DependencyRepositories() {
     mavenCentral()
