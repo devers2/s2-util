@@ -136,6 +136,13 @@ public class CaffeineCacheAdapter<K, V> implements CacheAdapter<K, V> {
      * 캐시의 모든 항목을 제거합니다.
      */
     @Override
+    public void invalidate(K key) {
+        if (key != null) {
+            cache.invalidate(key);
+        }
+    }
+
+    @Override
     public void clear() {
         cache.invalidateAll();
     }

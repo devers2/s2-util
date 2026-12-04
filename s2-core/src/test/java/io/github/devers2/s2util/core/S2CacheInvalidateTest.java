@@ -41,4 +41,25 @@ class S2CacheInvalidateTest {
         S2Cache.resolve("test-invalidate-types", 1, Integer.class, String.class, 10, k -> Optional.of("v"));
         assertEquals(2, S2Cache.invalidate("test-invalidate-types"));
     }
+
+    @Test
+    void invalidate_key_drops_only_that_key() {
+        AtomicInteger loads = new AtomicInteger();
+        Supplier<Optional<String>> one = () -> S2Cache.resolve("test-invalidate-key", 1L, Long.class, String.class, 10, 60_000,
+                k -> Optional.of("one-" + loads.incrementAndGet()));
+        Supplier<Optional<String>> two = () -> S2Cache.resolve("test-invalidate-key", 2L, Long.class, String.class, 10, 60_000,
+                k -> Optional.of("two-" + loads.incrementAndGet()));
+
+        assertEquals(Optional.of("one-1"), one.get());
+        assertEquals(Optional.of("two-2"), two.get());
+
+        assertEquals(1, S2Cache.invalidate("test-invalidate-key", 1L));
+        assertEquals(Optional.of("one-3"), one.get());
+        assertEquals(Optional.of("two-2"), two.get()); // 다른 키는 그대로
+
+        assertEquals(0, S2Cache.invalidate("test-invalidate-key", "1")); // 키 타입이 다르면 건드리지 않음
+        assertEquals(0, S2Cache.invalidate("test-invalidate-key-missing", 1L));
+        assertEquals(0, S2Cache.invalidate("test-invalidate-key", null));
+        assertEquals(0, S2Cache.invalidate(null, 1L));
+    }
 }

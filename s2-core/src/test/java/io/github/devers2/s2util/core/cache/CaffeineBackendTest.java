@@ -117,4 +117,15 @@ class CaffeineBackendTest {
         assertEquals(3, (int) S2Util.getValue("abc", "length"));
         assertTrue(S2Cache.getPattern("^a+$").isPresent());
     }
+
+    @Test
+    void invalidateRemovesOnlyThatKey() {
+        CaffeineCacheAdapter<Integer, String> cache = adapter(100);
+        cache.get(1, k -> "a1");
+        cache.get(2, k -> "b1");
+        cache.invalidate(1);
+        cache.invalidate(null);
+        assertEquals("a2", cache.get(1, k -> "a2"));
+        assertEquals("b1", cache.get(2, k -> "b2"));
+    }
 }

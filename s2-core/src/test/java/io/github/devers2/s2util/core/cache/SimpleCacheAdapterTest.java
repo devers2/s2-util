@@ -54,4 +54,19 @@ class SimpleCacheAdapterTest {
         Thread.sleep(200);
         assertEquals(3, forever.get("k", loader));
     }
+
+    @Test
+    void invalidateRemovesOnlyThatKey() {
+        SimpleCacheAdapter<String, String> cache = new SimpleCacheAdapter<>(100, false);
+        cache.get("a", k -> "a1");
+        cache.get("b", k -> "b1");
+        cache.get("n", k -> null); // 음성 캐싱
+        cache.invalidate("a");
+        cache.invalidate("n");
+        cache.invalidate("missing");
+        assertEquals("a2", cache.get("a", k -> "a2"));
+        assertEquals("b1", cache.get("b", k -> "b2"));
+        assertEquals("n2", cache.get("n", k -> "n2"));
+        assertEquals(3, cache.estimatedSize());
+    }
 }

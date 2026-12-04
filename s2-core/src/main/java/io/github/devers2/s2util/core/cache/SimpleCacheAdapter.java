@@ -150,6 +150,11 @@ public class SimpleCacheAdapter<K, V> implements CacheAdapter<K, V> {
      * 캐시의 모든 항목을 제거합니다.
      */
     @Override
+    public void invalidate(K key) {
+        cache.invalidate(key);
+    }
+
+    @Override
     public void clear() {
         cache.clear();
         if (statsEnabled) {

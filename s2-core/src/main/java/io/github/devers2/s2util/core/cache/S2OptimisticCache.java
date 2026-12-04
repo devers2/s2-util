@@ -481,6 +481,22 @@ public class S2OptimisticCache<K, V> {
     }
 
     /**
+     * Removes the entry for one key (including a negatively-cached one).
+     *
+     * <p>
+     * <b>[한국어 설명]</b>
+     * </p>
+     * 키 하나의 항목을 지웁니다(음성 캐싱된 항목 포함).
+     *
+     * @param key Key to remove | 지울 키
+     */
+    public void invalidate(K key) {
+        if (key != null && cache.remove(key) != null) {
+            size.decrementAndGet();
+        }
+    }
+
+    /**
      * Completely clears the cache.
      *
      * <p>

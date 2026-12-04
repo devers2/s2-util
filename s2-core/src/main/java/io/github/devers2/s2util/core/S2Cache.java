@@ -413,6 +413,11 @@ public class S2Cache {
         }
 
         @Override
+        public void invalidate(K key) {
+            // No state to clear.
+        }
+
+        @Override
         public long estimatedSize() {
             return 0;
         }
@@ -717,6 +722,51 @@ public class S2Cache {
      * @return Number of caches dropped | 버린 캐시 수
      */
     public static int invalidate(String cacheName) {
+        return invalidateCaches(cacheName);
+    }
+
+    /**
+     * Drops the cached value of one key in the dynamic caches named {@code cacheName} whose key type accepts it.
+     * The next {@link #resolve} call for that key loads again; other keys stay cached.
+     * <p>
+     * Use it when one entry's source changed (one user's setting) — {@link #invalidate(String)} would make every
+     * key load again at once.
+     * </p>
+     *
+     * <p>
+     * <b>[한국어 설명]</b>
+     * </p>
+     * 이름이 {@code cacheName} 인 동적 캐시 중 키 타입이 맞는 것에서 키 하나의 값만 버립니다. 그 키의 다음 {@link #resolve} 호출이 다시 읽고,
+     * 다른 키는 그대로 캐시에 남습니다.
+     * <p>
+     * 값 하나의 원본이 바뀌었을 때(사용자 한 명의 설정) 씁니다 — {@link #invalidate(String)} 은 모든 키를 한꺼번에 다시 읽게 합니다.
+     * </p>
+     *
+     * @param cacheName Cache name given to {@link #resolve} | {@link #resolve} 에 넘긴 캐시 이름
+     * @param key       Key given to {@link #resolve} | {@link #resolve} 에 넘긴 키
+     * @return Number of caches the key was dropped from | 키를 지운 캐시 수
+     */
+    @SuppressWarnings("unchecked")
+    public static int invalidate(String cacheName, Object key) {
+        if (cacheName == null || key == null) {
+            return 0;
+        }
+        int touched = 0;
+        for (Map.Entry<CacheKey, DynamicCacheEntry> e : DYNAMIC_CACHES.entrySet()) {
+            CacheKey cacheKey = e.getKey();
+            if (cacheName.equals(cacheKey.name()) && toWrapper(cacheKey.keyType()).isInstance(key)) {
+                ((CacheAdapter<Object, ?>) e.getValue().adapter).invalidate(key);
+                touched++;
+            }
+        }
+        return touched;
+    }
+
+    private static Class<?> toWrapper(Class<?> type) {
+        return type.isPrimitive() ? PRIMITIVE_TO_WRAPPER_MAP.getOrDefault(type, type) : type;
+    }
+
+    private static int invalidateCaches(String cacheName) {
         if (cacheName == null) {
             return 0;
         }
